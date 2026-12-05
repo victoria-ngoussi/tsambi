@@ -1,0 +1,6 @@
+.eq { display: inline-flex; align-items: center; gap: 2px; }
+.bar {
+  width: 3px; height: 4px; border-radius: 2px; background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+  animation: eqBounce 0.9s ease-in-out infinite;
+}

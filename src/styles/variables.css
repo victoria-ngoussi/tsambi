@@ -1,0 +1,43 @@
+:root {
+  /* Nuit de veillée : la lune (bleu néon) et le feu (braise) */
+  --black: #0b090c;
+  --black2: #130e10;
+  --blue: #1f6fff;
+  --neon: #00c2ff;          /* la lune */
+  --ember: #ff7a2f;         /* la braise */
+  --gold: #ffb020;          /* la flamme */
+  --green: #00e87a;
+  --red: #ff4060;
+
+  --glass: rgba(255, 236, 214, 0.035);
+  --glass-2: rgba(255, 236, 214, 0.06);
+  --border: rgba(255, 224, 190, 0.08);
+  --border-neon: rgba(0, 194, 255, 0.22);
+  --border-warm: rgba(255, 140, 70, 0.28);
+
+  --text: #f0e7dc;
+  --text-2: rgba(240, 231, 220, 0.6);
+  --text-3: rgba(240, 231, 220, 0.3);
+  --cream: #f6e6d0;
+
+  --grad: linear-gradient(90deg, var(--blue), var(--neon));
+  --grad-ember: linear-gradient(90deg, #ff5e2a, var(--ember) 40%, var(--gold));
+  --grad-logo: linear-gradient(135deg, #0a1840 0%, #1a4adf 55%, #00c2ff 100%);
+
+  /* Bois d'okoumé sombre — l'arbre emblème du Gabon */
+  --wood:
+    linear-gradient(170deg, rgba(255, 170, 110, 0.05), rgba(0, 0, 0, 0.28) 70%),
+    url('/textures/okoume.svg') center / 640px 640px,
+    #150f0d;
+  --raphia: url('/textures/raphia.svg') 0 0 / 24px 24px;
+
+  --font-title: 'Syne', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+
+  --radius: 16px;
+  --radius-lg: 22px;
+  --nav-h: 72px;
+  --player-h: 70px;
+  --maxw: 1240px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

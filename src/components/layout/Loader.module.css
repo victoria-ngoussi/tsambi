@@ -1,0 +1,42 @@
+.loader {
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(circle at 50% 120%, rgba(255, 110, 40, 0.28), transparent 50%),
+    radial-gradient(circle at 80% 10%, rgba(0, 194, 255, 0.12), transparent 40%),
+    var(--black);
+  transition: opacity 0.7s var(--ease), visibility 0.7s;
+}
+.out { opacity: 0; visibility: hidden; }
+.inner { display: flex; flex-direction: column; align-items: center; gap: 16px; animation: fadeUp 0.7s var(--ease) both; }
+.inner > svg { filter: drop-shadow(0 0 30px rgba(0, 194, 255, 0.35)); }
+.word { font-family: var(--font-title); font-weight: 800; font-size: 2.1rem; letter-spacing: -0.03em; color: var(--cream); margin-top: -4px; }
+
+.strings { width: 240px; display: flex; flex-direction: column; gap: 9px; margin: 8px 0 4px; }
+.string { height: 2px; display: flex; align-items: center; }
+/* Corde non accordée : terne, elle tremble avec une grande amplitude */
+.string i {
+  width: 100%; height: 1px; border-radius: 1px; transform-origin: center;
+  background: rgba(246, 222, 190, 0.18);
+  animation: loose 0.22s ease-in-out infinite alternate;
+}
+/* Corde accordée : elle s'allume et se stabilise */
+.tuned i {
+  background: linear-gradient(90deg, transparent, var(--gold) 15%, var(--ember) 50%, var(--gold) 85%, transparent);
+  box-shadow: 0 0 10px rgba(255, 122, 47, 0.8);
+  animation: settle 0.9s ease-out both;
+}
+.tuned.center i {
+  background: linear-gradient(90deg, transparent, #bff3ff 15%, var(--neon) 50%, #bff3ff 85%, transparent);
+  box-shadow: 0 0 12px var(--neon);
+}
+@keyframes loose { from { transform: translateY(-2px) scaleY(1); } to { transform: translateY(2px) scaleY(1.5); } }
+@keyframes settle {
+  0% { transform: scaleY(5); }
+  25% { transform: scaleY(-3); }
+  50% { transform: scaleY(1.8); }
+  75% { transform: scaleY(-0.8); }
+  100% { transform: scaleY(1); }
+}
+
+.hint { font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--text-3); min-height: 1.2em; }

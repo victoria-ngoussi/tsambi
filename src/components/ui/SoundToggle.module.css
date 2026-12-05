@@ -1,0 +1,10 @@
+.toggle {
+  width: 40px; height: 40px; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0 11px;
+  border: 1px solid var(--border); transition: border-color 0.2s, background 0.2s;
+}
+.toggle:hover { border-color: var(--border-warm); background: rgba(255, 122, 47, 0.07); }
+.toggle span { height: 1.5px; border-radius: 2px; background: var(--text-3); transform-origin: center; }
+.on span { background: var(--gold); box-shadow: 0 0 6px rgba(255, 176, 32, 0.7); animation: hum 1.6s ease-in-out infinite; }
+.on span:nth-child(2) { background: var(--neon); box-shadow: 0 0 6px var(--neon); animation-delay: 0.2s; }
+.on span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes hum { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(2.2) scaleX(0.94); } }
