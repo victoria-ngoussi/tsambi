@@ -1,5 +1,7 @@
 # Tsambi — Toutes les cordes de l'Afrique
 
+**Site en ligne : https://tsambi.netlify.app/**
+
 Plateforme musicale africaine qui connecte beatmakers, artistes et mélomanes — du Gabon à toute l'Afrique et la diaspora.
 Le nom vient du **tsambi**, instrument à cordes traditionnel du peuple Lumbu (Gabon) : ses 5 cordes sont le motif visuel du site (logo, séparateurs qui vibrent au survol, lecteur).
 
