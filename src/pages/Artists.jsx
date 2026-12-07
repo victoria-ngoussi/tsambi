@@ -2,13 +2,13 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Search } from 'lucide-react'
 import { ARTISTS } from '../data/mock'
-import MiniWave from '../components/ui/MiniWave'
+import Sleeve, { seedFor } from '../components/ui/Sleeve'
 import styles from './Artists.module.css'
 
 const FILTERS = [
   { id: 'all', label: 'Tous' },
   { id: 'Beatmaker', label: 'Beatmakers' },
-  { id: 'Chanteur', label: 'Chanteurs·euses' },
+  { id: 'Chanteur', label: 'Chanteurs et chanteuses' },
 ]
 
 export default function Artists() {
@@ -24,40 +24,33 @@ export default function Artists() {
 
   return (
     <div className="page container">
-      <header className={styles.head}>
-        <span className="eyebrow">Annuaire</span>
+      <header className="page-head">
         <h1>Les artistes</h1>
-        <p className="muted">Beatmakers et voix du continent et de la diaspora. Écoutez, puis écrivez-leur directement.</p>
+        <p>Beatmakers et voix du continent et de la diaspora. Écoutez leurs sons, puis écrivez-leur directement.</p>
       </header>
 
       <div className={styles.toolbar}>
-        <label className={styles.search}>
-          <Search size={18} aria-hidden="true" />
-          <input className="input" placeholder="Rechercher un artiste, une ville…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Rechercher un artiste" />
-        </label>
-        <div className={styles.filters} role="radiogroup" aria-label="Type d'artiste">
+        <div className="dividers" role="radiogroup" aria-label="Type d'artiste">
           {FILTERS.map((f) => (
-            <button key={f.id} role="radio" aria-checked={filter === f.id} className={filter === f.id ? styles.on : ''} onClick={() => setFilter(f.id)}>
-              {f.label}
-            </button>
+            <button key={f.id} role="radio" aria-checked={filter === f.id} onClick={() => setFilter(f.id)}>{f.label}</button>
           ))}
         </div>
+        <label className={styles.search}>
+          <Search size={18} aria-hidden="true" />
+          <input className="input" placeholder="Un nom, une ville…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Rechercher un artiste" />
+        </label>
       </div>
 
-      <p className={styles.count}>{list.length} artiste{list.length > 1 ? 's' : ''}</p>
-
       {list.length === 0 ? (
-        <div className={styles.empty}>Aucun artiste ne correspond. Essayez un autre nom ou une autre ville.</div>
+        <p className="empty">Aucun artiste ne correspond. Essayez un autre nom ou une autre ville.</p>
       ) : (
         <div className={styles.grid}>
-          {list.map((a, i) => (
-            <Link key={a.id} to={`/artist/${a.id}`} className={styles.card} style={{ '--g': a.gradient, animationDelay: `${i * 60}ms` }}>
-              <span className="avatar" style={{ width: 72, height: 72, background: a.gradient, fontSize: '1.4rem' }}>{a.initials}</span>
-              <h3>{a.name}</h3>
-              <span className={`tag ${a.type === 'Beatmaker' ? 'tag-neon' : 'tag-gold'}`}>{a.type}</span>
-              <p className="faint">{a.city}</p>
-              <MiniWave seed={a.id * 5.1} color={a.waveColor} bars={30} height={26} />
-              <div className={styles.meta}><span><strong>{a.plays}</strong> écoutes</span><span><strong>{a.followers}</strong> abonnés</span></div>
+          {list.map((a) => (
+            <Link key={a.id} to={`/artist/${a.id}`} className={styles.item}>
+              <Sleeve seed={seedFor.artist(a)} title={a.name} sub={a.city} className={styles.sleeve} />
+              <span className={styles.name}>{a.name}</span>
+              <span className="type muted">{a.type} · {a.city}</span>
+              <span className="type faint">{a.plays} écoutes · {a.followers} abonnés</span>
             </Link>
           ))}
         </div>

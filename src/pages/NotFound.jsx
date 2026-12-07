@@ -3,11 +3,12 @@ import Strings from '../components/ui/Strings'
 
 export default function NotFound() {
   return (
-    <div className="page container" style={{ textAlign: 'center', paddingBottom: 40 }}>
-      <span className="eyebrow">404</span>
-      <h1 style={{ fontSize: 'clamp(2.4rem,6vw,4.5rem)', margin: '18px 0' }}>Corde cassée</h1>
-      <p className="muted">Cette page n'existe pas — ou plus.</p>
-      <div style={{ maxWidth: 360, margin: '24px auto' }}><Strings /></div>
+    <div className="page container" style={{ paddingBottom: 40 }}>
+      <header className="page-head">
+        <h1>Page introuvable</h1>
+        <p>Cette page n'existe pas, ou plus. Une corde a dû casser en route.</p>
+      </header>
+      <div style={{ maxWidth: 360, margin: '28px 0' }}><Strings /></div>
       <Link to="/" className="btn btn-primary">Retour à l'accueil</Link>
     </div>
   )

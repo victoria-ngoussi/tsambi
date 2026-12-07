@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { LogoMark } from '../ui/Logo'
 import styles from './Loader.module.css'
 
 const DURATION = 2500
@@ -22,8 +21,7 @@ export default function Loader({ onDone }) {
   return (
     <div className={`${styles.loader} ${leaving ? styles.out : ''}`} role="status" aria-label="Chargement de Tsambi">
       <div className={styles.inner}>
-        <LogoMark size={64} />
-        <p className={styles.word}>Tsa<span className="grad-text">mbi</span></p>
+        <p className={styles.word}>Tsambi</p>
         <div className={styles.strings} aria-hidden="true">
           {Array.from({ length: STRINGS }, (_, i) => (
             <span key={i} className={`${styles.string} ${i < tuned ? styles.tuned : ''} ${i === 2 ? styles.center : ''}`}>
@@ -32,7 +30,7 @@ export default function Loader({ onDone }) {
           ))}
         </div>
         <p className={styles.hint}>
-          {tuned < STRINGS ? `Accordage des cordes · ${tuned}/${STRINGS}` : 'Toutes les cordes de l’Afrique'}
+          {tuned < STRINGS ? `Accordage des cordes, ${tuned} sur ${STRINGS}` : 'Toutes les cordes de l’Afrique'}
         </p>
       </div>
     </div>

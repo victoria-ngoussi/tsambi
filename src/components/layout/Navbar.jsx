@@ -39,12 +39,13 @@ export default function Navbar() {
             </NavLink>
           ))}
           <Link to="/login" className={`${styles.link} ${styles.mobileOnly}`}>Connexion</Link>
+          <Link to="/register" className={`${styles.link} ${styles.mobileOnly}`}>Rejoindre</Link>
         </nav>
 
         <div className={styles.actions}>
           <SoundToggle />
           <Link to="/login" className={styles.login}>Connexion</Link>
-          <Link to="/register" className="btn btn-primary btn-sm">Rejoindre</Link>
+          <Link to="/register" className={`btn btn-primary btn-sm ${styles.join}`}>Rejoindre</Link>
           <button className={styles.burger} onClick={() => setOpen((o) => !o)} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={open}>
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>

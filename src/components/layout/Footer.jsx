@@ -7,15 +7,15 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className="container">
-        <Strings />
         <div className={styles.grid}>
           <div>
-            <Logo size={32} />
+            <Logo size={34} />
             <p className={styles.tag}>Toutes les cordes de l'Afrique.</p>
+            <Strings className={styles.strings} />
           </div>
           <nav className={styles.cols} aria-label="Liens de pied de page">
             <div>
-              <h4>Explorer</h4>
+              <h4>Écouter</h4>
               <Link to="/artists">Artistes</Link>
               <Link to="/marketplace">Marketplace</Link>
               <Link to="/charts">Charts</Link>

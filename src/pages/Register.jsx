@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { UserPlus } from 'lucide-react'
+import { Headphones, Mic, UserPlus } from 'lucide-react'
 import toast from 'react-hot-toast'
 import AuthShell from './AuthShell'
 import styles from './Auth.module.css'
 
 const ROLES = [
-  { id: 'artist', emoji: '🎤', title: 'Artiste', desc: 'Je publie mes beats, voix et packs.', back: 'Dashboard, uploads, stats d’écoute, contact WhatsApp.' },
-  { id: 'user', emoji: '👤', title: 'Utilisateur', desc: 'J’écoute, je télécharge, je découvre.', back: 'Playlists, packs gratuits, suivre vos artistes.' },
+  { id: 'artist', Icon: Mic, title: 'Artiste', desc: 'Je publie mes beats, mes voix et mes packs. J’ai un studio, des stats d’écoute et un contact WhatsApp.' },
+  { id: 'user', Icon: Headphones, title: 'Utilisateur', desc: 'J’écoute, je télécharge des packs gratuits et je suis mes artistes.' },
 ]
 
 export default function Register() {
@@ -31,17 +31,9 @@ export default function Register() {
           {ROLES.map((r) => (
             <label key={r.id} className={`${styles.role} ${role === r.id ? styles.roleOn : ''}`}>
               <input type="radio" name="role" value={r.id} checked={role === r.id} onChange={() => setRole(r.id)} />
-              <span className={styles.flip}>
-                <span className={styles.front}>
-                  <span className={styles.emoji}>{r.emoji}</span>
-                  <strong>{r.title}</strong>
-                  <small>{r.desc}</small>
-                </span>
-                <span className={styles.back}>
-                  <strong>{r.title}</strong>
-                  <small>{r.back}</small>
-                </span>
-              </span>
+              <r.Icon size={22} aria-hidden="true" />
+              <strong>{r.title}</strong>
+              <small>{r.desc}</small>
             </label>
           ))}
         </fieldset>

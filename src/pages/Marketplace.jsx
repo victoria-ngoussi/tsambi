@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { LayoutGrid, List, Pause, Play, RotateCcw, Search, SlidersHorizontal } from 'lucide-react'
 import { ARTISTS, BEATS, CATEGORIES, KEYS, TIME_SIGS } from '../data/mock'
 import { usePlayer } from '../context/PlayerContext'
-import MiniWave from '../components/ui/MiniWave'
+import Sleeve, { seedFor } from '../components/ui/Sleeve'
 import BeatsTable from '../components/ui/BeatsTable'
 import styles from './Marketplace.module.css'
 
@@ -40,9 +40,9 @@ export default function Marketplace() {
 
   return (
     <div className="page container">
-      <header className={styles.head}>
-        <span className="eyebrow">Beats · samples · kits · packs</span>
+      <header className="page-head">
         <h1>Marketplace</h1>
+        <p>Beats, samples, kits et packs. Filtrez par tempo, tonalité ou mesure pour trouver le son qui colle à votre morceau.</p>
       </header>
 
       <div className={styles.searchRow}>
@@ -50,14 +50,14 @@ export default function Marketplace() {
           <Search size={20} aria-hidden="true" />
           <input className="input" placeholder="Un titre, un artiste, un genre…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Recherche" />
         </label>
-        <button className={`btn btn-ghost ${advanced ? styles.advOn : ''}`} onClick={() => setAdvanced((a) => !a)} aria-expanded={advanced} aria-controls="adv">
+        <button className={`btn btn-line ${advanced ? styles.advOn : ''}`} onClick={() => setAdvanced((a) => !a)} aria-expanded={advanced} aria-controls="adv">
           <SlidersHorizontal size={16} /> Recherche avancée {activeCount > 0 && <span className={styles.badge}>{activeCount}</span>}
         </button>
       </div>
 
-      <div className={styles.cats}>
+      <div className={`dividers ${styles.cats}`} role="radiogroup" aria-label="Catégorie">
         {['', ...CATEGORIES].map((c) => (
-          <button key={c || 'all'} className={f.category === c ? styles.catOn : ''} onClick={() => setF((s) => ({ ...s, category: c }))}>
+          <button key={c || 'all'} role="radio" aria-checked={f.category === c} onClick={() => setF((s) => ({ ...s, category: c }))}>
             {c || 'tout'}
           </button>
         ))}
@@ -85,7 +85,7 @@ export default function Marketplace() {
             <Field label="BPM">
               <div className={styles.bpm}>
                 <input className="input" type="number" min="40" max="220" placeholder="from" value={f.bpmFrom} onChange={set('bpmFrom')} aria-label="BPM minimum" />
-                <span>—</span>
+                <span>à</span>
                 <input className="input" type="number" min="40" max="220" placeholder="to" value={f.bpmTo} onChange={set('bpmTo')} aria-label="BPM maximum" />
               </div>
             </Field>
@@ -115,15 +115,15 @@ export default function Marketplace() {
       )}
 
       <div className={styles.resultsBar}>
-        <p><strong>{results.length}</strong> résultat{results.length > 1 ? 's' : ''}</p>
+        <p className="type">{results.length} résultat{results.length > 1 ? 's' : ''}</p>
         <div className={styles.views} role="radiogroup" aria-label="Affichage">
-          <button role="radio" aria-checked={view === 'grid'} className={view === 'grid' ? styles.viewOn : ''} onClick={() => setView('grid')} aria-label="Grille"><LayoutGrid size={16} /></button>
-          <button role="radio" aria-checked={view === 'list'} className={view === 'list' ? styles.viewOn : ''} onClick={() => setView('list')} aria-label="Liste"><List size={16} /></button>
+          <button role="radio" aria-checked={view === 'grid'} onClick={() => setView('grid')} aria-label="Pochettes"><LayoutGrid size={16} /></button>
+          <button role="radio" aria-checked={view === 'list'} onClick={() => setView('list')} aria-label="Liste"><List size={16} /></button>
         </div>
       </div>
 
       {results.length === 0 ? (
-        <div className={styles.empty}>Aucun son ne correspond à ces filtres. <button onClick={() => { setF(EMPTY); setQ('') }}>Tout effacer</button></div>
+        <p className="empty">Aucun son ne correspond à ces filtres. <button onClick={() => { setF(EMPTY); setQ('') }}>Tout effacer</button></p>
       ) : view === 'list' ? (
         <BeatsTable beats={results} />
       ) : (
@@ -131,26 +131,19 @@ export default function Marketplace() {
           {results.map((b) => {
             const on = isPlaying(b.id)
             return (
-              <article key={b.id} className={styles.card} style={{ '--c': b.waveColor }}>
-                <div className={styles.cover}>
-                  <span className={styles.emoji}>{b.emoji}</span>
-                  <span className={`tag ${styles.cat}`}>{b.category}</span>
+              <article key={b.id} className={styles.item}>
+                <div className={styles.sleeveWrap}>
+                  <Sleeve seed={seedFor.beat(b)} title={b.title} sub={b.artist} />
                   <button className={`play-btn ${on ? 'is-on' : ''} ${styles.play}`} onClick={() => play(b)} aria-label={on ? `Pause ${b.title}` : `Écouter ${b.title}`}>
                     {on ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" style={{ marginLeft: 2 }} />}
                   </button>
                 </div>
-                <div className={styles.body}>
+                <div className={styles.line}>
                   <Link to={`/beat/${b.id}`} className={styles.title}>{b.title}</Link>
-                  <Link to={`/artist/${b.artistId}`} className={styles.artist}>{b.artist}</Link>
-                  <MiniWave seed={b.id * 3.7} color={b.waveColor} bars={36} height={24} style={{ marginTop: 12 }} />
-                  <div className={styles.specs}>
-                    <span>{b.bpm} BPM</span><span>{b.key}</span><span>{b.sig}</span>
-                  </div>
-                  <div className={styles.foot}>
-                    <span className="tag">{b.tag}</span>
-                    <strong className={b.price ? '' : styles.free}>{b.price ? `${b.price} €` : 'Gratuit'}</strong>
-                  </div>
+                  <strong className={b.price ? '' : styles.free}>{b.price ? `${b.price} €` : 'Gratuit'}</strong>
                 </div>
+                <Link to={`/artist/${b.artistId}`} className={`type ${styles.artist}`}>{b.artist}</Link>
+                <p className="type faint">{b.tag} · {b.bpm} bpm · {b.key} · {b.sig}</p>
               </article>
             )
           })}

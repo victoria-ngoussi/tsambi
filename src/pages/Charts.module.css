@@ -1,20 +1,14 @@
-.head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
-.head h1 { font-size: clamp(2.6rem, 5.5vw, 4.4rem); margin-top: 14px; }
-.week { font-size: 0.85rem; color: var(--text-2); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); }
+.tabs { margin: 24px 0 40px; }
 
-.tabs { display: flex; gap: 8px; margin: 30px 0 24px; overflow-x: auto; padding-bottom: 4px; }
-.tabs button { flex-shrink: 0; height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border); font-size: 0.85rem; color: var(--text-2); transition: all 0.2s; }
-.tabs button:hover { color: var(--text); }
-.tabs .on { background: var(--grad-ember); border-color: transparent; color: #1c0d05; font-weight: 600; }
+.top { position: relative; display: grid; grid-template-columns: auto minmax(0, 300px) minmax(0, 1fr); gap: 36px; align-items: end; margin-bottom: 48px; }
+.rank { font-family: var(--font-display); font-weight: 900; font-stretch: 62%; font-size: clamp(9rem, 22vw, 17rem); line-height: 0.72; color: var(--mustard); }
+.topInfo { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.topInfo h2 { font-size: clamp(2.8rem, 6vw, 5rem); line-height: 0.94; }
+.topArtist { font-family: var(--font-type); font-size: 1.05rem; text-decoration: underline; text-underline-offset: 4px; }
+.topArtist:hover { color: var(--mustard); }
+.topInfo .btn { margin-top: 10px; }
 
-.top {
-  position: relative; overflow: hidden; display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
-  padding: 28px; margin-bottom: 18px; border-radius: var(--radius-lg); border: 1px solid var(--border-neon);
-  background: radial-gradient(ellipse at 15% 50%, color-mix(in srgb, var(--c) 30%, transparent), transparent 60%), var(--wood);
-  animation: fadeUp 0.5s var(--ease) both;
+@media (max-width: 860px) {
+  .top { grid-template-columns: auto minmax(0, 1fr); }
+  .topInfo { grid-column: 1 / -1; }
 }
-.rank { position: absolute; right: 24px; top: -30px; font-family: var(--font-title); font-weight: 800; font-size: 10rem; line-height: 1; color: rgba(255, 255, 255, 0.04); pointer-events: none; }
-.topCover { width: 110px; height: 110px; border-radius: 20px; display: grid; place-items: center; font-size: 3.2rem; background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--c) 65%, transparent), #0b0e1c 72%); border: 1px solid rgba(255, 255, 255, 0.1); }
-.topInfo { flex: 1; min-width: 220px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.topInfo h2 { font-size: 2.2rem; }
-.topInfo a { color: var(--neon); }

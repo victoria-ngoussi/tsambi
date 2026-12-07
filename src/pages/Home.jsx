@@ -1,175 +1,186 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Headphones, Pause, Play, SkipBack, SkipForward } from 'lucide-react'
+import { Headphones, Pause, Play, SkipBack, SkipForward } from 'lucide-react'
 import { usePlayer } from '../context/PlayerContext'
-import { ARTISTS, BEATS, GENRES, PACKS, STATS, beatsByArtist, fmtTime } from '../data/mock'
-import MiniWave from '../components/ui/MiniWave'
-import EqBars from '../components/ui/EqBars'
+import { ARTISTS, BEATS, PACKS, beatsByArtist } from '../data/mock'
 import Strings from '../components/ui/Strings'
-import BeatsTable from '../components/ui/BeatsTable'
 import PackCard from '../components/ui/PackCard'
+import Sleeve, { seedFor } from '../components/ui/Sleeve'
+import Vinyl from '../components/ui/Vinyl'
 import styles from './Home.module.css'
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Marquee />
-      <ArtistsBento />
+      <NewReleases />
+      <ArtistsShelf />
       <section className="section container">
-        <div className="section-head">
-          <div>
-            <span className="eyebrow">Fraîchement pressés</span>
-            <h2>Beats de la semaine</h2>
-          </div>
-          <Link to="/marketplace" className="btn btn-ghost btn-sm">Tout le marketplace <ArrowRight size={15} /></Link>
-        </div>
-        <BeatsTable beats={BEATS.slice(0, 6)} />
-      </section>
-      <section className="section container">
-        <div className="section-head">
-          <div>
-            <span className="eyebrow">Gratuit pour les créateurs</span>
-            <h2>Packs &amp; kits</h2>
-          </div>
-          <p>Samples, boucles et percussions enregistrés à travers le continent. Téléchargez, créez, créditez.</p>
+        <div className="shelf-head">
+          <h2>Packs &amp; kits</h2>
+          <Link to="/marketplace">Tout le marketplace</Link>
         </div>
         <div className={styles.packs}>
-          {PACKS.slice(0, 3).map((p) => <PackCard key={p.id} pack={p} />)}
+          {PACKS.map((p) => <PackCard key={p.id} pack={p} />)}
         </div>
       </section>
     </>
   )
 }
 
-/* ---------------- Hero ---------------- */
+/* La pochette de Tsambi, et le disque qui sort quand on lance la lecture */
 function Hero() {
-  const { current, playing, time, duration, play, next, prev, seek } = usePlayer()
-  const pct = duration ? time / duration : 0
+  const { current, playing, play, next, prev } = usePlayer()
 
   return (
     <section className={`container ${styles.hero}`}>
-      <div className={styles.heroText}>
-        <span className="eyebrow">Né au Gabon · fait pour le monde</span>
-        <h1>
-          Toutes les <span className={styles.ember}>cordes</span><br />
-          de <span className={styles.accent}>l'Afrique</span>
-        </h1>
-        <p className={styles.lead}>
-          Tsambi connecte beatmakers, artistes et mélomanes — de Libreville à Lagos, de Dakar à la diaspora.
-          Écoutez, collaborez, téléchargez des packs gratuits.
-        </p>
-        <div className={styles.ctas}>
-          <Link to="/marketplace" className="btn btn-primary"><Headphones size={17} /> Explorer les sons</Link>
-          <Link to="/register" className="btn btn-ghost">Je suis artiste <ArrowRight size={16} /></Link>
+      <div className={styles.stage}>
+        <button
+          className={`${styles.record} ${playing ? styles.out : ''}`}
+          onClick={() => play()}
+          aria-label={playing ? `Pause : ${current.title}` : `Écouter ${current.title}`}
+        >
+          <Vinyl seed={seedFor.beat(current)} spinning={playing} label={current.title} />
+        </button>
+        <div className={styles.cover}>
+          <svg className={styles.sun} viewBox="0 0 100 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <Rays />
+            <circle cx="50" cy="104" r="20" fill="#1b1611" />
+          </svg>
+          <h1>Toutes<br />les cordes<br />de l'Afrique</h1>
+          <span className={styles.coverCat}>TSB-001 · Libreville</span>
         </div>
-        <Strings className={styles.heroStrings} />
-        <dl className={styles.stats}>
-          {STATS.map((s) => (
-            <div key={s.label}>
-              <dt>{s.label}</dt>
-              <dd>{s.value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
 
-      <div className={styles.nowWrap}>
-        <div className={styles.nowCard}>
-          <div className={styles.nowTop}>
-            <span className={styles.live}><i /> En écoute</span>
-            <EqBars count={5} height={14} paused={!playing} />
-          </div>
-          <div className={styles.nowCover} style={{ '--c': current.waveColor }}>
-            <span>{current.emoji}</span>
-            <div className={styles.rings} aria-hidden="true"><i /><i /><i /></div>
-          </div>
-          <div className={styles.nowMeta}>
-            <h3>{current.title}</h3>
-            <Link to={`/artist/${current.artistId}`}>{current.artist}</Link>
-          </div>
-          <div
-            className={styles.nowWave}
-            onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); seek((e.clientX - r.left) / r.width) }}
-          >
-            <MiniWave seed={current.id * 3.7} color={current.waveColor === '#1f6fff' ? '#00c2ff' : current.waveColor} bars={52} height={38} progress={pct || 0.001} />
-          </div>
-          <div className={styles.nowTime}><span>{fmtTime(time)}</span><span>{current.dur}</span></div>
-          <div className={styles.nowCtrl}>
+      <div className={styles.side}>
+        <p className={styles.lead}>
+          Tsambi réunit beatmakers, chanteurs et mélomanes, de Libreville à Lagos, de Dakar à la diaspora.
+          Écoutez des sons, téléchargez des packs gratuits, écrivez directement aux artistes.
+        </p>
+        <div className={styles.ctas}>
+          <Link to="/marketplace" className="btn btn-primary"><Headphones size={18} /> Explorer les sons</Link>
+          <Link to="/register" className="btn btn-line">Je suis artiste</Link>
+        </div>
+
+        <div className={styles.deck}>
+          <p className="type faint">Sur la platine</p>
+          <Link to={`/beat/${current.id}`} className={styles.deckTitle}>{current.title}</Link>
+          <p className="type muted">
+            <Link to={`/artist/${current.artistId}`}>{current.artist}</Link> · {current.bpm} bpm · {current.key}
+          </p>
+          <div className={styles.deckCtrl}>
             <button onClick={prev} aria-label="Précédent"><SkipBack size={18} /></button>
-            <button className={styles.nowPlay} onClick={() => play()} aria-label={playing ? 'Pause' : 'Lecture'}>
-              {playing ? <Pause size={22} fill="currentColor" /> : <Play size={22} fill="currentColor" style={{ marginLeft: 3 }} />}
+            <button className={styles.deckPlay} onClick={() => play()} aria-label={playing ? 'Pause' : 'Lecture'}>
+              {playing ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" style={{ marginLeft: 3 }} />}
             </button>
             <button onClick={next} aria-label="Suivant"><SkipForward size={18} /></button>
           </div>
         </div>
-        <div className={styles.floatTag}><span className="tag tag-neon">{current.tag}</span><span className="faint">{current.bpm} BPM · {current.key}</span></div>
+
+        <div className={styles.strings}>
+          <Strings />
+          <p className="type faint">Passez la souris sur les cordes du tsambi pour les entendre.</p>
+        </div>
       </div>
     </section>
   )
 }
 
-/* ---------------- Marquee ---------------- */
-function Marquee() {
-  const items = [...GENRES, ...GENRES]
-  return (
-    <div className={styles.marquee} aria-label="Genres africains">
-      <div className={styles.marqueeTrack}>
-        {items.map((g, i) => (
-          <span key={i} aria-hidden={i >= GENRES.length}>{g}<b>·</b></span>
-        ))}
-      </div>
-    </div>
-  )
+function Rays() {
+  const d = []
+  for (let i = 0; i < 18; i++) {
+    const a1 = Math.PI + (i / 18) * Math.PI, a2 = a1 + Math.PI / 36
+    d.push(`M50 104 L${50 + 180 * Math.cos(a1)} ${104 + 180 * Math.sin(a1)} L${50 + 180 * Math.cos(a2)} ${104 + 180 * Math.sin(a2)} Z`)
+  }
+  return <path d={d.join(' ')} fill="#e2471f" />
 }
 
-/* ---------------- Artists bento ---------------- */
-function ArtistsBento() {
+/* Un bac de disques : on feuillette les pochettes */
+function NewReleases() {
   const { play, isPlaying } = usePlayer()
-  const list = ARTISTS.slice(0, 4)
-
   return (
     <section className="section container">
-      <div className="section-head">
-        <div>
-          <span className="eyebrow">Les voix du moment</span>
-          <h2>Artistes à suivre</h2>
-        </div>
-        <Link to="/artists" className="btn btn-ghost btn-sm">Tous les artistes <ArrowRight size={15} /></Link>
+      <div className="shelf-head">
+        <h2>Nouveautés</h2>
+        <Link to="/marketplace">Tout le marketplace</Link>
       </div>
-
-      <div className={styles.bento}>
-        {list.map((a) => {
-          const tracks = beatsByArtist(a.id)
+      <div className={styles.crate}>
+        {BEATS.slice(0, 6).map((b) => {
+          const on = isPlaying(b.id)
           return (
-            <article key={a.id} className={`${styles.artist} ${a.featured ? styles.featured : ''}`} style={{ '--g': a.gradient }}>
-              <div className={styles.artistHead}>
-                <span className="avatar" style={{ width: a.featured ? 64 : 48, height: a.featured ? 64 : 48, background: a.gradient, fontSize: a.featured ? '1.3rem' : '1rem' }}>{a.initials}</span>
-                <span className={`tag ${a.type === 'Beatmaker' ? 'tag-neon' : 'tag-gold'}`}>{a.type}</span>
+            <article key={b.id} className={styles.item}>
+              <div className={styles.itemSleeve}>
+                <Sleeve seed={seedFor.beat(b)} title={b.title} sub={b.artist} />
+                <button className={`play-btn ${on ? 'is-on' : ''} ${styles.itemPlay}`} onClick={() => play(b)} aria-label={on ? `Pause ${b.title}` : `Écouter ${b.title}`}>
+                  {on ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" style={{ marginLeft: 2 }} />}
+                </button>
               </div>
-              <div>
-                <h3><Link to={`/artist/${a.id}`}>{a.name}</Link></h3>
-                <p className="faint" style={{ fontSize: '0.82rem' }}>{a.city}</p>
-              </div>
-              <MiniWave seed={a.id * 5.1} color={a.waveColor} bars={a.featured ? 60 : 34} height={a.featured ? 54 : 30} />
-              {a.featured && <p className={styles.bio}>{a.bio}</p>}
-              <ul className={styles.tracks}>
-                {tracks.slice(0, a.featured ? 3 : 1).map((t) => (
-                  <li key={t.id}>
-                    <button onClick={() => play(t)} aria-label={`Écouter ${t.title}`} className={isPlaying(t.id) ? styles.on : ''}>
-                      {isPlaying(t.id) ? <Pause size={12} fill="currentColor" /> : <Play size={12} fill="currentColor" />}
-                    </button>
-                    <span>{t.title}</span>
-                    <span className="faint">{t.dur}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className={styles.artistFoot}>
-                <span><strong>{a.plays}</strong> écoutes</span>
-                <Link to={`/artist/${a.id}`} aria-label={`Profil de ${a.name}`}><ArrowRight size={16} /></Link>
-              </div>
+              <Link to={`/beat/${b.id}`} className={styles.itemTitle}>{b.title}</Link>
+              <p className="type muted">{b.artist}</p>
+              <p className="type faint">{b.tag} · {b.bpm} bpm</p>
             </article>
           )
         })}
+      </div>
+    </section>
+  )
+}
+
+function ArtistsShelf() {
+  const { play, isPlaying } = usePlayer()
+  const [star, ...others] = ARTISTS.slice(0, 4)
+  const starTracks = beatsByArtist(star.id)
+
+  return (
+    <section className="section container">
+      <div className="shelf-head">
+        <h2>Artistes à suivre</h2>
+        <Link to="/artists">Tous les artistes</Link>
+      </div>
+      <div className={styles.artists}>
+        <article className={styles.star}>
+          <Link to={`/artist/${star.id}`} className={styles.starSleeve} aria-label={`Profil de ${star.name}`}>
+            <Sleeve seed={seedFor.artist(star)} title={star.name} sub={star.city} />
+          </Link>
+          <div className={styles.starText}>
+            <p className="type muted">{star.type} · {star.city}</p>
+            <h3><Link to={`/artist/${star.id}`}>{star.name}</Link></h3>
+            <p className={styles.bio}>{star.bio}</p>
+            <ol className={styles.tracks}>
+              {starTracks.map((t) => (
+                <li key={t.id}>
+                  <button onClick={() => play(t)} className={isPlaying(t.id) ? styles.on : ''} aria-label={isPlaying(t.id) ? `Pause ${t.title}` : `Écouter ${t.title}`}>
+                    {isPlaying(t.id) ? <Pause size={13} fill="currentColor" /> : <Play size={13} fill="currentColor" />}
+                  </button>
+                  <span>{t.title}</span>
+                  <span className="type faint">{t.dur}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </article>
+
+        <ul className={styles.others}>
+          {others.map((a) => {
+            const first = beatsByArtist(a.id)[0]
+            const on = first && isPlaying(first.id)
+            return (
+              <li key={a.id}>
+                <Link to={`/artist/${a.id}`} className={styles.otherSleeve} aria-label={`Profil de ${a.name}`}>
+                  <Sleeve seed={seedFor.artist(a)} bare />
+                </Link>
+                <div>
+                  <Link to={`/artist/${a.id}`} className={styles.otherName}>{a.name}</Link>
+                  <p className="type muted">{a.type} · {a.city}</p>
+                </div>
+                {first && (
+                  <button className={`play-btn ${on ? 'is-on' : ''}`} onClick={() => play(first)} aria-label={on ? `Pause ${first.title}` : `Écouter ${first.title}`}>
+                    {on ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" style={{ marginLeft: 2 }} />}
+                  </button>
+                )}
+              </li>
+            )
+          })}
+        </ul>
       </div>
     </section>
   )

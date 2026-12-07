@@ -2,7 +2,7 @@ import styles from './EqBars.module.css'
 
 const HEIGHTS = [10, 16, 12, 18, 9, 14, 11]
 
-export default function EqBars({ count = 7, height = 18, color = 'var(--neon)', paused = false }) {
+export default function EqBars({ count = 7, height = 18, color = 'var(--mustard)', paused = false }) {
   return (
     <span className={styles.eq} style={{ height, color }} aria-hidden="true">
       {HEIGHTS.slice(0, count).map((h, i) => (

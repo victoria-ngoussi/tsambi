@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom'
 import { Pause, Play, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react'
 import { usePlayer } from '../../context/PlayerContext'
 import { fmtTime } from '../../data/mock'
-import EqBars from '../ui/EqBars'
+import Vinyl from '../ui/Vinyl'
+import { seedFor } from '../ui/Sleeve'
 import styles from './GlobalPlayer.module.css'
 
 export default function GlobalPlayer() {
@@ -21,12 +22,8 @@ export default function GlobalPlayer() {
 
   return (
     <div className={`${styles.player} ${playing ? styles.playing : ''}`} role="region" aria-label="Lecteur audio">
-      <div className={styles.glow} style={{ width: `${pct}%` }} />
-
       <Link to={`/beat/${current.id}`} className={styles.info}>
-        <span className={styles.cover} style={{ '--c': current.waveColor }}>
-          {playing ? <EqBars count={4} height={16} color="#fff" /> : current.emoji}
-        </span>
+        <Vinyl seed={seedFor.beat(current)} spinning={playing} className={styles.disc} />
         <span className={styles.meta}>
           <strong>{current.title}</strong>
           <span>{current.artist}</span>
@@ -52,7 +49,6 @@ export default function GlobalPlayer() {
           aria-valuetext={`${fmtTime(time)} sur ${current.dur}`}
         >
           <div className={styles.fill} style={{ width: `${pct}%` }} />
-          <div className={styles.knob} style={{ left: `${pct}%` }} />
         </div>
         <span className={styles.time}>{fmtTime(time)} / {current.dur}</span>
       </div>

@@ -28,10 +28,9 @@ export default function MiniWave({ seed = 1, color = '#1f6fff', bars = 40, heigh
         const x = i * (bw + gap)
         const played = i / bars < progress
         ctx.fillStyle = color
-        ctx.globalAlpha = played ? 1 : progress > 0 ? 0.25 : 0.55
+        ctx.globalAlpha = played ? 1 : progress > 0 ? 0.3 : 0.6
         ctx.beginPath()
-        if (ctx.roundRect) ctx.roundRect(x, (h - bh) / 2, bw, bh, bw / 2)
-        else ctx.rect(x, (h - bh) / 2, bw, bh)
+        ctx.rect(x, (h - bh) / 2, bw, bh)
         ctx.fill()
       }
     }

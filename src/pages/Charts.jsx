@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Play, Trophy } from 'lucide-react'
+import { Play } from 'lucide-react'
 import { BEATS, artistById } from '../data/mock'
 import { usePlayer } from '../context/PlayerContext'
 import BeatsTable from '../components/ui/BeatsTable'
+import Sleeve, { seedFor } from '../components/ui/Sleeve'
 import styles from './Charts.module.css'
 
 const TABS = ['Tous', ...new Set(BEATS.map((b) => b.tag))]
@@ -15,7 +16,7 @@ function weekLabel() {
   const monday = new Date(d); monday.setDate(d.getDate() - ((d.getDay() + 6) % 7))
   const sunday = new Date(monday); sunday.setDate(monday.getDate() + 6)
   const f = (x) => x.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
-  return `${f(monday)} → ${f(sunday)}`
+  return `${f(monday)} au ${f(sunday)}`
 }
 
 export default function Charts() {
@@ -31,35 +32,32 @@ export default function Charts() {
 
   return (
     <div className="page container">
-      <header className={styles.head}>
-        <div>
-          <span className="eyebrow">Classement hebdomadaire</span>
-          <h1>Charts</h1>
-        </div>
-        <span className={styles.week}>{weekLabel()}</span>
+      <header className="page-head">
+        <h1>Charts</h1>
+        <p className="type">Semaine du {weekLabel()}</p>
       </header>
 
-      <div className={styles.tabs} role="tablist" aria-label="Genres">
+      <div className={`dividers ${styles.tabs}`} role="tablist" aria-label="Genres">
         {TABS.map((t) => (
-          <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? styles.on : ''} onClick={() => setTab(t)}>{t}</button>
+          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}</button>
         ))}
       </div>
 
       {top && (
-        <section className={styles.top} style={{ '--c': top.waveColor }}>
-          <span className={styles.rank}>#1</span>
-          <div className={styles.topCover}>{top.emoji}</div>
+        <section className={styles.top}>
+          <span className={styles.rank} aria-hidden="true">1</span>
+          <Sleeve seed={seedFor.beat(top)} title={top.title} sub={topArtist.name} className={styles.topSleeve} />
           <div className={styles.topInfo}>
-            <span className="tag tag-gold"><Trophy size={12} style={{ marginRight: 5 }} /> N°1 {tab === 'Tous' ? 'toutes catégories' : tab}</span>
+            <p className="type muted">Numéro un · {tab === 'Tous' ? 'tous genres' : tab}</p>
             <h2>{top.title}</h2>
-            <Link to={`/artist/${topArtist.id}`}>{topArtist.name}</Link>
-            <p className="faint">{top.plays.toLocaleString('fr-FR')} écoutes cette semaine</p>
+            <Link to={`/artist/${topArtist.id}`} className={styles.topArtist}>{topArtist.name}</Link>
+            <p className="type faint">{top.plays.toLocaleString('fr-FR')} écoutes cette semaine</p>
+            <button className="btn btn-primary" onClick={() => play(top)}><Play size={16} fill="currentColor" /> Écouter</button>
           </div>
-          <button className="btn btn-primary" onClick={() => play(top)}><Play size={16} fill="currentColor" /> Écouter</button>
         </section>
       )}
 
-      <BeatsTable key={tab} beats={ranked} rankDelta={ranked.map((b) => delta(b.id))} />
+      <BeatsTable key={tab} beats={ranked} rankDelta={ranked.map((b) => delta(b.id))} label="Classement" />
     </div>
   )
 }

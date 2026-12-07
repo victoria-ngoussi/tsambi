@@ -1,17 +1,6 @@
-.strings { display: flex; flex-direction: column; padding: 10px 0; cursor: crosshair; touch-action: pan-y; }
-.zone { display: flex; align-items: center; height: 9px; }
-.line {
-  width: 100%; height: 1px; transform-origin: center;
-  background: linear-gradient(90deg, transparent, rgba(246, 222, 190, 0.22) 12%, rgba(246, 222, 190, 0.22) 88%, transparent);
-  transition: background 0.4s;
-}
-.center {
-  background: linear-gradient(90deg, transparent, var(--neon) 18%, var(--neon) 82%, transparent);
-  box-shadow: 0 0 10px var(--neon); opacity: 0.8;
-}
-.hit {
-  animation: stringPluck 0.75s ease-out;
-  background: linear-gradient(90deg, transparent, var(--gold) 12%, var(--ember) 50%, var(--gold) 88%, transparent);
-  box-shadow: 0 0 12px rgba(255, 122, 47, 0.8);
-}
-.center.hit { background: linear-gradient(90deg, transparent, #bff3ff 15%, var(--neon) 50%, #bff3ff 85%, transparent); box-shadow: 0 0 14px var(--neon); }
+.strings { display: flex; flex-direction: column; padding: 8px 0; cursor: crosshair; touch-action: pan-y; }
+.zone { display: flex; align-items: center; height: 10px; }
+.line { width: 100%; height: 2px; transform-origin: center; background: var(--paper-3); transition: background 0.3s; }
+.center { background: var(--vermilion); }
+.hit { animation: stringPluck 0.75s ease-out; background: var(--mustard); }
+.center.hit { background: var(--vermilion); }

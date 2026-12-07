@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import { PlayerProvider } from './context/PlayerContext'
-import Background from './components/layout/Background'
 import Loader from './components/layout/Loader'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
@@ -29,7 +28,6 @@ export default function App() {
   return (
     <PlayerProvider>
       {loading && <Loader onDone={done} />}
-      <Background />
       <Navbar />
       <main className="app-main">
         <Routes>
@@ -50,8 +48,8 @@ export default function App() {
       <Toaster
         position="top-right"
         toastOptions={{
-          style: { background: '#12131f', color: '#eaeaea', border: '1px solid rgba(0,194,255,0.2)', fontFamily: 'DM Sans, sans-serif' },
-          iconTheme: { primary: '#00c2ff', secondary: '#0a0a0f' },
+          style: { background: '#ede3cd', color: '#1b1611', borderRadius: 0, fontFamily: 'Archivo, sans-serif', fontWeight: 600 },
+          iconTheme: { primary: '#1b1611', secondary: '#ede3cd' },
         }}
       />
     </PlayerProvider>
