@@ -6,15 +6,25 @@ import { LISTENS_30D, artistById, beatsByArtist, packsByArtist } from '../data/m
 import { usePlayer } from '../context/PlayerContext'
 import MiniWave from '../components/ui/MiniWave'
 import Sleeve, { seedFor, sleeveOf } from '../components/ui/Sleeve'
+import { useUser } from '../lib/session'
 import styles from './Dashboard.module.css'
 
 const ME = artistById(1) // artiste « connecté » (démo)
 
 export default function Dashboard() {
-  const [tracks, setTracks] = useState(() => beatsByArtist(ME.id))
-  const [packs, setPacks] = useState(() => packsByArtist(ME.id))
+  const user = useUser()
+  // Un studio neuf par compte ; sans compte, on montre le studio de démo de Koffi Beats
+  return <Studio key={user?.email || 'demo'} user={user} />
+}
+
+function Studio({ user }) {
+  const demo = !user
+  const name = demo ? ME.name : user.name
+  const [tracks, setTracks] = useState(() => (demo ? beatsByArtist(ME.id) : []))
+  const [packs, setPacks] = useState(() => (demo ? packsByArtist(ME.id) : []))
   const totalPlays = tracks.reduce((s, t) => s + (t.plays || 0), 0)
-  const growth = Math.round(((LISTENS_30D.at(-1) - LISTENS_30D[0]) / LISTENS_30D[0]) * 100)
+  const listens = demo ? LISTENS_30D : null
+  const growth = listens ? Math.round(((listens.at(-1) - listens[0]) / listens[0]) * 100) : null
 
   const remove = (setter, item, label) => {
     if (!window.confirm(`Supprimer « ${label} » ? Cette action est définitive.`)) return
@@ -24,7 +34,7 @@ export default function Dashboard() {
 
   const addTrack = (file) => {
     const title = file.name.replace(/\.[^.]+$/, '')
-    setTracks((l) => [{ id: Date.now(), title, artist: ME.name, artistId: ME.id, tag: 'Nouveau', dur: '0:00', plays: 0, src: URL.createObjectURL(file) }, ...l])
+    setTracks((l) => [{ id: Date.now(), title, artist: name, artistId: demo ? ME.id : 0, tag: 'Nouveau', dur: '0:00', plays: 0, src: URL.createObjectURL(file) }, ...l])
     toast.success(`« ${title} » ajouté (local, non publié)`)
   }
   const addPack = (file) => {
@@ -36,21 +46,24 @@ export default function Dashboard() {
   return (
     <div className="page container">
       <header className="page-head">
-        <h1>Salut, {ME.name.split(' ')[0]}</h1>
-        <Link to={`/artist/${ME.id}`} className="btn btn-line btn-sm">Voir mon profil public</Link>
+        <h1>Salut, {demo ? name.split(' ')[0] : name}</h1>
+        {demo
+          ? <Link to="/register" className="btn btn-primary btn-sm">Créer mon compte</Link>
+          : <span className="type muted">{user.role === 'artist' ? 'Compte artiste' : 'Compte utilisateur'} · {user.email}</span>}
       </header>
+      {demo && <p className={`type ${styles.demo}`}>Ceci est un studio de démonstration, celui de {name}. Créez un compte pour avoir le vôtre.</p>}
 
       {/* Les chiffres sur une seule ligne, séparés par des filets */}
       <dl className={styles.stats}>
         <div><dt>Titres</dt><dd>{tracks.length}</dd></div>
         <div><dt>Packs</dt><dd>{packs.length}</dd></div>
         <div><dt>Écoutes au total</dt><dd>{totalPlays.toLocaleString('fr-FR')}</dd></div>
-        <div><dt>Sur 30 jours</dt><dd className={styles.up}>+{growth} %</dd></div>
+        <div><dt>Sur 30 jours</dt><dd className={growth ? styles.up : ''}>{growth ? `+${growth} %` : '0'}</dd></div>
       </dl>
 
       <section className="section">
         <div className="shelf-head"><h2>Écoutes, 30 derniers jours</h2></div>
-        <LineChart data={LISTENS_30D} />
+        {listens ? <LineChart data={listens} /> : <p className="empty">Pas encore d'écoutes. Ajoutez un premier son pour que vos auditeurs le trouvent.</p>}
       </section>
 
       <div className={styles.cols}>

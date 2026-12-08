@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Eye, EyeOff, LogIn } from 'lucide-react'
 import toast from 'react-hot-toast'
 import AuthShell from './AuthShell'
+import { knownAccount, signIn } from '../lib/session'
 import styles from './Auth.module.css'
 
 export default function Login() {
@@ -14,8 +15,11 @@ export default function Login() {
   const submit = (e) => {
     e.preventDefault()
     if (!email || !pwd) return toast.error('Email et mot de passe requis')
-    toast.success('Bon retour sur Tsambi (démo, aucun compte réel)')
-    navigate('/dashboard')
+    // Démo : on retrouve le compte créé sur ce navigateur, sinon on prend le début de l'email
+    const known = knownAccount(email)
+    const u = signIn(known || { name: email.split('@')[0], email, role: 'user' })
+    toast.success(`Bon retour, ${u.name} (démo)`)
+    navigate(u.role === 'artist' ? '/dashboard' : '/marketplace')
   }
 
   return (

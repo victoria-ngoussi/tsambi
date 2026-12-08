@@ -28,3 +28,4 @@
   .cols { grid-template-columns: 1fr; gap: 0; }
   .wave { display: none; }
 }
+.demo { margin-top: 14px; font-size: 0.9rem; color: var(--paper-2); }

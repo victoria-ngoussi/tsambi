@@ -40,3 +40,6 @@
   .join { display: none; }
   .actions { gap: 8px; }
 }
+.me { max-width: 160px; padding: 0 12px; height: 38px; display: inline-flex; align-items: center; background: var(--paper); color: var(--ink); font-weight: 800; font-stretch: 87%; text-transform: uppercase; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.me:hover { background: var(--mustard); }
+@media (max-width: 520px) { .me { max-width: 110px; } }
